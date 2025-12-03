@@ -1,16 +1,19 @@
 const express = require("express");
-const { registerUser, loginUser } = require("../controllers/authController");
-const authMiddleware = require("../middleware/authMiddleware");
-
 const router = express.Router();
 
-// Public routes
+const {
+  registerUser,
+  loginUser,
+  forgotPassword,
+  verifyOTP,
+  resetPassword,
+} = require("../controllers/authController");
+
 router.post("/register", registerUser);
 router.post("/login", loginUser);
 
-// Protected route example
-router.get("/profile", authMiddleware, (req, res) => {
-  res.json({ message: "Welcome to your profile!", user: req.user });
-});
+router.post("/forgot", forgotPassword);
+router.post("/verify-otp", verifyOTP);
+router.post("/reset-password", resetPassword);
 
 module.exports = router;
